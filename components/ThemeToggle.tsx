@@ -5,7 +5,7 @@ import { useTheme } from 'next-themes';
 import { Sun, Moon } from 'lucide-react';
 
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -14,15 +14,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div 
-        className="w-8 h-8 rounded border border-border-subtle opacity-0" 
-        aria-hidden="true" 
+      <div
+        className="w-9 h-9 sm:w-8 sm:h-8 rounded-md border border-zinc-200 dark:border-zinc-800 opacity-0"
+        aria-hidden="true"
       />
     );
   }
 
-  const currentTheme = theme === 'system' ? resolvedTheme : theme;
-  const isDark = currentTheme === 'dark';
+  const isDark = resolvedTheme !== 'light';
 
   return (
     <button
@@ -30,7 +29,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="inline-flex items-center justify-center w-8 h-8 rounded border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600"
+      className="inline-flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
     >
       {isDark ? (
         <Sun className="w-3.5 h-3.5" strokeWidth={1.75} />

@@ -1,76 +1,70 @@
 import * as React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react';
+import { profile } from '@/data/portfolio';
 
 export function Hero() {
   return (
-    <section id="top" className="pt-20 pb-16 sm:pt-28 sm:pb-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
-      <div className="flex flex-col gap-8">
-        {/* Availability Status */}
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+    <section
+      id="top"
+      className="pt-16 pb-14 sm:pt-24 sm:pb-20 border-b border-zinc-200/80 dark:border-zinc-800/80"
+    >
+      <div className="flex flex-col gap-7">
+        {/* Availability Indicator */}
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 text-xs font-mono text-zinc-700 dark:text-zinc-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-            Open to internship opportunities
+            {profile.availability}
+          </span>
+          <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            {profile.location}
           </span>
         </div>
 
-        {/* Identity & Title */}
-        <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 font-sans">
-            Hanumantha L.
+        {/* Name & Headline */}
+        <div className="space-y-3">
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {profile.name}
           </h1>
-          <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 font-normal">
-            Computer Science Student &bull; PES University, Bengaluru
+          <p className="text-base sm:text-lg font-mono text-zinc-600 dark:text-zinc-400">
+            {profile.headline}
           </p>
         </div>
 
-        {/* Introduction & Secondary Line */}
-        <div className="space-y-4 max-w-2xl">
-          <p className="text-base sm:text-lg leading-relaxed text-zinc-800 dark:text-zinc-200 font-normal">
-            I&apos;m Hanumantha, a Computer Science student interested in software engineering, AI, and building practical things with technology.
-          </p>
-          <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 font-normal">
-            Currently exploring AI, Software Engineering &amp; Systems.
-          </p>
-        </div>
+        {/* Introduction */}
+        <p className="max-w-2xl text-base sm:text-[17px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+          {profile.intro}
+        </p>
 
-        {/* Meta & Social Row */}
-        <div className="pt-2 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-          <span className="text-zinc-700 dark:text-zinc-300">
-            Bengaluru, India
-          </span>
-
-          <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
+        {/* Action Buttons */}
+        <div className="pt-1 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-950 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 text-xs font-mono font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+          >
+            <span>View Projects</span>
+            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
 
           <a
-            href="https://github.com/hanuma-svg"
+            href={profile.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200 text-xs font-mono hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
+            <Github className="w-3.5 h-3.5" aria-hidden="true" />
             <span>GitHub</span>
-            <ArrowUpRight className="w-3 h-3 opacity-60" />
+            <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
           </a>
 
-          <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
-
           <a
-            href="https://www.linkedin.com/in/hanumantha-l-2ba762333/"
+            href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-800 dark:text-zinc-200 text-xs font-mono hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
+            <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
             <span>LinkedIn</span>
-            <ArrowUpRight className="w-3 h-3 opacity-60" />
-          </a>
-
-          <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
-
-          <a
-            href="mailto:hanumanthayash180@gmail.com"
-            className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline"
-          >
-            <span>Email</span>
-            <ArrowUpRight className="w-3 h-3 opacity-60" />
+            <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
           </a>
         </div>
       </div>

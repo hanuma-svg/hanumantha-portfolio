@@ -1,124 +1,90 @@
 import * as React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-
-interface Project {
-  title: string;
-  tagline: string;
-  category: string;
-  description: string;
-  technicalDetails: string[];
-  stack: string[];
-  githubUrl: string;
-  liveUrl?: string;
-}
-
-const projects: Project[] = [
-  {
-    title: 'PESUFY ClubMatch',
-    tagline: 'Smart College Club & Event Recommendation Platform',
-    category: 'Full-Stack & DBMS Project',
-    description:
-      'A full-stack campus discovery and event management platform built for PES University EC Campus. Centralizes club discovery, delivers personalized club and event recommendations based on student interest profiles, and prevents seat reservation race conditions.',
-    technicalDetails: [
-      'Implemented semantic search using PostgreSQL and the pgvector extension (768-dimensional embeddings) with HNSW cosine similarity indexing.',
-      'Designed a 15-table normalized schema (3NF) with ACID transactional integrity, enforcing row-level locking (SELECT ... FOR UPDATE) on seat allocations.',
-      'Developed 3 scoped role portals (Student, Club Coordinator, Admin) with Next.js App Router, Prisma ORM, NextAuth credentials/JWT, and trigger-driven audit logging.',
-    ],
-    stack: [
-      'Next.js 15',
-      'TypeScript',
-      'PostgreSQL',
-      'pgvector',
-      'Prisma ORM',
-      'Tailwind CSS',
-      'Auth.js',
-    ],
-    githubUrl: 'https://github.com/hanuma-svg/CLUB_MATCH',
-  },
-  {
-    title: 'SneakerDrop',
-    tagline: 'Editorial Footwear Showcase & Release Desk',
-    category: 'Production Web Application',
-    description:
-      'A curated sneaker release desk featuring dynamic product detail routes, product-specific waitlist registrations with duplicate prevention, and a protected administrative workspace.',
-    technicalDetails: [
-      'Configured Supabase PostgreSQL with strict Row Level Security (RLS) policies, PostgREST queries, and database RPC functions for transactional waitlist verification.',
-      'Protected admin portal with database-level role verification, real-time inventory management, and ON DELETE RESTRICT relational constraints.',
-      'Built with Next.js 15 App Router, strict TypeScript schemas via Zod, and responsive layouts respecting user reduced-motion preferences.',
-    ],
-    stack: [
-      'Next.js 15',
-      'React',
-      'TypeScript',
-      'Supabase',
-      'PostgreSQL',
-      'Tailwind CSS',
-      'Framer Motion',
-      'Zod',
-    ],
-    githubUrl: 'https://github.com/hanuma-svg/SneakerDrop',
-    liveUrl: 'https://sneakerdrop-pi.vercel.app/',
-  },
-];
+import { ArrowUpRight, Github } from 'lucide-react';
+import { featuredProjects } from '@/data/portfolio';
+import { ProjectVisual } from './ProjectVisual';
+import { Reveal } from './Reveal';
 
 export function Projects() {
   return (
-    <section id="projects" className="py-16 sm:py-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
+    <section
+      id="projects"
+      className="py-14 sm:py-16 border-b border-zinc-200/80 dark:border-zinc-800/80 scroll-mt-16"
+    >
       <div className="space-y-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 font-medium">
-            Projects
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-medium">
+            Featured Projects
           </h2>
-          <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
-            02 Selected
+          <span className="text-xs font-mono text-zinc-500 dark:text-zinc-500">
+            0{featuredProjects.length} Selected
           </span>
         </div>
 
-        <div className="space-y-10 sm:space-y-12">
-          {projects.map((project) => (
+        <div className="space-y-8">
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.id} delay={Math.min(index * 0.04, 0.16)}>
             <article
-              key={project.title}
-              className="group p-6 sm:p-7 rounded-lg border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/30 dark:bg-zinc-900/10 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              className="p-5 sm:p-7 rounded-lg border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#111114] hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
             >
               <div className="space-y-5">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-4">
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                      {project.title}
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div className="space-y-1">
+                    <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                      {project.name}
                     </h3>
-                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
                       {project.tagline}
                     </p>
                   </div>
-                  <span className="self-start sm:self-auto text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 bg-white dark:bg-zinc-900">
-                    {project.category}
+                  <span className="self-start text-[11px] font-mono px-2.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 shrink-0">
+                    {project.status}
                   </span>
                 </div>
 
-                {/* Description */}
-                <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                  {project.description}
-                </p>
+                {/* Project Visual */}
+                <ProjectVisual visual={project.visual} title={project.name} />
 
-                {/* Technical Details */}
+                {/* Problem & What Was Built */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm leading-relaxed">
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      Problem
+                    </p>
+                    <p className="text-zinc-700 dark:text-zinc-300">{project.problem}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      What I Built
+                    </p>
+                    <p className="text-zinc-700 dark:text-zinc-300">{project.built}</p>
+                  </div>
+                </div>
+
+                {/* Key Technical Decisions */}
                 <div className="space-y-2">
-                  <p className="text-xs font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-medium">
-                    Technical Architecture
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Key Technical Decisions
                   </p>
-                  <ul className="space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc list-outside pl-4 marker:text-zinc-300 dark:marker:text-zinc-700">
-                    {project.technicalDetails.map((detail, idx) => (
+                  <ul className="space-y-1.5 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc list-outside pl-4 marker:text-zinc-400 dark:marker:text-zinc-600">
+                    {project.decisions.map((detail, idx) => (
                       <li key={idx}>{detail}</li>
                     ))}
                   </ul>
                 </div>
 
+                {project.note && (
+                  <p className="text-xs font-mono px-3 py-2 rounded border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-zinc-600 dark:text-zinc-400">
+                    Note: {project.note}
+                  </p>
+                )}
+
                 {/* Stack Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300"
+                      className="text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 text-zinc-700 dark:text-zinc-300"
                     >
                       {tech}
                     </span>
@@ -126,15 +92,16 @@ export function Projects() {
                 </div>
 
                 {/* Links */}
-                <div className="pt-4 flex items-center gap-5 text-xs font-mono border-t border-zinc-200/60 dark:border-zinc-800/60">
+                <div className="pt-4 flex flex-wrap items-center gap-5 text-xs font-mono border-t border-zinc-200/70 dark:border-zinc-800/70">
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors underline-offset-4 hover:underline"
                   >
-                    <span>View on GitHub</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-60" />
+                    <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
                   </a>
 
                   {project.liveUrl && (
@@ -142,15 +109,16 @@ export function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors font-medium underline-offset-4 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors font-medium underline-offset-4 hover:underline"
                     >
-                      <span>Live Site</span>
-                      <ArrowUpRight className="w-3 h-3" />
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                     </a>
                   )}
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

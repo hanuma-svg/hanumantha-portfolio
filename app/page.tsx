@@ -1,7 +1,8 @@
 import { Hero } from '@/components/Hero';
 import { About } from '@/components/About';
-import { Projects } from '@/components/Projects';
 import { Skills } from '@/components/Skills';
+import { Projects } from '@/components/Projects';
+import { AdditionalProjects } from '@/components/AdditionalProjects';
 import { Education } from '@/components/Education';
 import { Contact } from '@/components/Contact';
 
@@ -10,8 +11,9 @@ export default function HomePage() {
     <div className="space-y-0">
       <Hero />
       <About />
-      <Projects />
       <Skills />
+      <Projects />
+      <AdditionalProjects />
       <Education />
       <Contact />
     </div>

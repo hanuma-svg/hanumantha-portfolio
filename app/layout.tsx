@@ -4,41 +4,47 @@ import { GeistMono } from 'geist/font/mono';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { profile } from '@/data/portfolio';
 import './globals.css';
 
+const siteTitle = `${profile.name} — ${profile.headline}`;
+const siteDescription =
+  'Portfolio of Hanumantha L., a third-year Computer Science student at PES University building full-stack web apps, database-backed APIs, and AI workflow prototypes.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hanumantha.vercel.app'),
-  title: 'Hanumantha L. — Computer Science Student',
-  description:
-    'Personal portfolio of Hanumantha L., a Computer Science student at PES University interested in software engineering, AI, and building practical technology.',
-  authors: [{ name: 'Hanumantha L.', url: 'https://github.com/hanuma-svg' }],
-  creator: 'Hanumantha L.',
+  metadataBase: new URL(profile.links.portfolio),
+  title: siteTitle,
+  description: siteDescription,
+  authors: [{ name: profile.name, url: profile.links.github }],
+  creator: profile.name,
+  alternates: {
+    canonical: '/',
+  },
   keywords: [
     'Hanumantha L',
-    'Computer Science',
+    'Full-Stack Developer',
+    'Backend Engineering',
+    'AI Engineering',
     'PES University',
-    'Software Engineer',
-    'Full Stack Developer',
-    'PostgreSQL',
-    'pgvector',
     'Next.js',
     'TypeScript',
+    'Python',
+    'PostgreSQL',
+    'Supabase',
     'Bengaluru',
   ],
   openGraph: {
-    title: 'Hanumantha L. — Computer Science Student',
-    description:
-      'Personal portfolio of Hanumantha L., a Computer Science student at PES University interested in software engineering, AI, and building practical technology.',
-    url: 'https://hanumantha.vercel.app',
+    title: siteTitle,
+    description: siteDescription,
+    url: profile.links.portfolio,
     siteName: 'Hanumantha L. Portfolio',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Hanumantha L. — Computer Science Student',
-    description:
-      'Personal portfolio of Hanumantha L., a Computer Science student at PES University interested in software engineering, AI, and building practical technology.',
+    title: siteTitle,
+    description: siteDescription,
   },
   robots: {
     index: true,
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfcfc' },
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
     { media: '(prefers-color-scheme: dark)', color: '#09090b' },
   ],
   width: 'device-width',
@@ -69,19 +75,25 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} scroll-smooth`}
     >
-      <body className="font-sans min-h-screen bg-[#fcfcfc] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased selection:bg-zinc-200 selection:text-zinc-900 dark:selection:bg-zinc-800 dark:selection:text-zinc-100 transition-colors duration-150">
+      <body className="font-sans min-h-screen bg-[#fafafa] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased transition-colors duration-150">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-3 focus:py-2 focus:rounded-md focus:bg-zinc-900 focus:text-zinc-50 dark:focus:bg-zinc-100 dark:focus:text-zinc-950 focus:text-xs focus:font-mono"
+          >
+            Skip to content
+          </a>
           <div className="flex flex-col min-h-screen">
             <Navbar />
-            <main className="flex-1 max-w-3xl w-full mx-auto px-6">
+            <main id="main-content" className="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-6">
               {children}
             </main>
-            <div className="max-w-3xl w-full mx-auto px-6">
+            <div className="max-w-4xl w-full mx-auto px-5 sm:px-6">
               <Footer />
             </div>
           </div>
